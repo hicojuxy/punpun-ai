@@ -1,10 +1,17 @@
-name: Apple Silicon on macOS 26
-on: workflow_dispatch
+name: Apple Silicon validation
+on:
+  workflow_dispatch:
+    inputs:
+      system:
+        description: Standard ARM64 runner
+        type: choice
+        options: [macos-latest, macos-26, macos-15]
+        default: macos-latest
 permissions:
   contents: read
 jobs:
   desktop:
-    runs-on: macos-26
+    runs-on: ${{ inputs.system }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
