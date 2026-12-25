@@ -246,7 +246,7 @@ func arguments(c Config, f Files, port, token string) ([]string, error) {
 	if c.Cache != "f16" && c.Cache != "q8_0" && c.Cache != "q4_0" {
 		return nil, errors.New("缓存类型无效")
 	}
-	a := []string{"--host", "127.0.0.1", "--port", port, "--api-key", token, "--no-webui", "-m", f.Model, "--alias", "punpun", "-c", strconv.Itoa(c.Context), "-np", "1", "-ctk", c.Cache, "-ctv", c.Cache, "-b", "512", "-ub", "256", "--reasoning", "off"}
+	a := []string{"--host", "127.0.0.1", "--port", port, "--api-key", token, "--no-webui", "-lv", "4", "-m", f.Model, "--alias", "punpun", "-c", strconv.Itoa(c.Context), "-np", "1", "-ctk", c.Cache, "-ctv", c.Cache, "-b", "512", "-ub", "256", "--reasoning", "off"}
 	if c.Threads > 0 {
 		a = append(a, "-t", strconv.Itoa(c.Threads))
 	}
