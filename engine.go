@@ -215,6 +215,9 @@ func (s *Service) metrics() Metrics {
 	}
 	if v := dev.FindStringSubmatch(logs); v != nil {
 		m.Device = strings.TrimSpace(v[1])
+		if idx := strings.Index(m.Device, ") ("); idx > 0 {
+			m.Device = m.Device[:idx+1]
+		}
 	}
 	if m.Offloaded == 0 {
 		m.Backend = "cpu"
@@ -373,6 +376,9 @@ func (s *Service) generate(ctx context.Context, history []Line, n int, temp floa
 	body := map[string]any{"model": s.model, "messages": history, "temperature": temp, "max_tokens": n, "stream": true, "stream_options": map[string]bool{"include_usage": true}}
 	if s.process != nil {
 		body["chat_template_kwargs"] = map[string]bool{"enable_thinking": false}
+	}
+	if s.config.Provider == "studio" {
+		body["reasoning_effort"] = "none"
 	}
 	path := "/chat/completions"
 	if s.config.Provider == "ollama" {

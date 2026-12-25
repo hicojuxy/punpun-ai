@@ -34,6 +34,7 @@ type App struct {
 	busy    bool
 	cancel  context.CancelFunc
 	smoke   string
+	initial Config
 }
 type State struct {
 	Files    Files
@@ -44,6 +45,7 @@ type State struct {
 	Active   Config
 	Hardware Metrics
 	Smoke    bool
+	Initial  Config
 }
 
 func home() string {
@@ -89,6 +91,7 @@ func (a *App) State() State {
 	a.mu.Lock()
 	defer a.mu.Unlock()
 	state := State{Files: a.files, Ready: a.current.alive(), Busy: a.busy, OS: runtime.GOOS, Arch: runtime.GOARCH, Smoke: a.smoke != ""}
+	state.Initial = a.initial
 	if state.Ready {
 		state.Hardware = a.current.metrics()
 		state.Active = a.current.config
@@ -282,7 +285,7 @@ func run() error {
 	flag.StringVar(&c.Endpoint, "url", "", "local API base")
 	flag.StringVar(&c.ModelID, "id", "", "service model id")
 	flag.StringVar(&c.Backend, "device", "auto", "auto, cpu or exact llama.cpp device")
-	flag.IntVar(&c.Context, "ctx", 4096, "context length")
+	flag.IntVar(&c.Context, "ctx", 8192, "context length")
 	flag.IntVar(&c.Threads, "threads", 0, "threads, 0 for default")
 	flag.IntVar(&c.Experts, "cpu-moe", 0, "CPU expert layers")
 	flag.StringVar(&c.Cache, "kv", "f16", "f16, q8_0 or q4_0")
@@ -306,9 +309,18 @@ func run() error {
 	if *check {
 		return probe(c, f, *out)
 	}
-	app := &App{smoke: *smoke}
+	app := &App{smoke: *smoke, initial: c}
+	app.initial.Endpoint = ""
+	app.initial.ModelID = ""
 	if *smoke == "" {
 		app.files = defaults()
+		if f.Model != "" {
+			app.files.Model = f.Model
+			app.files.Vision = ""
+		}
+		if f.Engine != "" {
+			app.files.Engine = f.Engine
+		}
 	}
 	static, _ := fs.Sub(assets, "web")
 	return wails.Run(&options.App{Title: "Punpun AI", Width: 1240, Height: 844, MinWidth: 900, MinHeight: 680,

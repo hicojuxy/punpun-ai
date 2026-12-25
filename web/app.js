@@ -174,6 +174,14 @@ async function init(){
  A=window.go.main.App
  switchType('native')
  await update()
+ if(state.Initial){
+  const c=state.Initial
+  if([4096,8192,16384,32768,65536].includes(c.Context))$('#ctx').value=String(c.Context)
+  $('#threads').value=c.Threads
+  $('#experts').value=c.Experts
+  if(['f16','q8_0','q4_0'].includes(c.Cache))$('#cache').value=c.Cache
+  if(c.Backend==='cpu')$('#backend').value='cpu'
+ }
  window.runtime.EventsOn('piece',part=>{
   if(running!=='chat'||!current)return
   const line=current.at(-1);line.content+=part

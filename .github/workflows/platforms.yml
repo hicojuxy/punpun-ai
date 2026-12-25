@@ -35,7 +35,7 @@ jobs:
         run: |
           go version
           node --check web/app.js
-          go test -tags desktop,production,webkit2_41 ./...
+          go test -trimpath -buildvcs=false -tags desktop,production,webkit2_41 ./...
           flags="-s -w"
           if [[ "$RUNNER_OS" == "Windows" ]]; then flags="$flags -H windowsgui"; fi
           go build -trimpath -buildvcs=false -tags desktop,production,webkit2_41 -ldflags "$flags" -o "${{ matrix.bin }}" .
