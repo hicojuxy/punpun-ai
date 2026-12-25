@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' wails:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval' wails:; connect-src 'self' wails:; object-src 'none'; base-uri 'none'">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="ui.css"><title>Punpun AI</title>
+</head><body>
+<aside>
+<div class="brand"><img src="mark.svg" alt="">Punpun <span>AI</span></div>
+<button class="new" id="new"><i data-icon="plus"></i>新对话</button>
+<nav>
+<button data-page="chat"><i data-icon="chat"></i>对话</button>
+<button data-page="models" class="active"><i data-icon="box"></i>模型与服务</button>
+<button data-page="speed"><i data-icon="pulse"></i>性能测试</button>
+</nav>
+<div class="label">本次会话</div><div id="sessions"></div>
+<div class="bottom"><span id="os">本机工作区</span><small>会话只保留到退出</small></div>
+</aside>
+<main><header><div class="bar"><b id="title">模型与服务</b><span id="crumb">/</span><span id="sub">本机连接</span></div>
+<button id="badge" data-page="models"><em></em><span>尚未连接</span></button></header>
+<section id="models" class="page">
+<div class="lead"><div><h1>连接你的模型</h1><p>直接加载 GGUF 文件，或使用这台电脑上已经启动的服务。</p></div><button id="reset" class="plain">恢复默认</button></div>
+<div class="panel">
+<div class="group"><span class="no">01</span><h2>推理方式</h2><span class="line"></span><small id="typeInfo">本机运行</small></div>
+<div class="types">
+<button data-type="native" class="chosen"><i data-icon="chip"></i><span>本地模型<small>llama.cpp · GGUF</small></span></button>
+<button data-type="ollama"><i data-icon="cube"></i><span>Ollama<small>本地模型库</small></span></button>
+<button data-type="studio"><i data-icon="screen"></i><span>LM Studio<small>本地 API</small></span></button>
+<button data-type="other"><i data-icon="plug"></i><span>更多服务<small>vLLM / MLX 等</small></span></button>
+</div>
+<div id="native">
+<div class="group"><span class="no">02</span><h2>运行文件</h2><span class="line"></span><small>路径仅保存在本机</small></div>
+<div class="file"><i data-icon="chip"></i><div><b>推理引擎</b><small id="engine">选择 llama-server 程序</small></div><button id="get-engine" class="plain">安装引擎</button><button data-pick="engine" class="plain">浏览</button></div>
+<div class="file"><i data-icon="box"></i><div><b>模型权重</b><small id="model">选择一个 .gguf 文件</small></div><button id="get-sample" class="plain">下载测试模型</button><button data-pick="model" class="plain">浏览</button></div>
+<div class="group"><span class="no">03</span><h2>推理配置</h2><span class="line"></span><button id="scan" class="plain">检测设备</button></div>
+<div class="fields">
+<label>计算设备<select id="backend"><option value="auto">自动分配</option><option value="cpu">仅 CPU</option></select></label>
+<label>上下文窗口<select id="ctx"><option value="4096">4K</option><option value="8192" selected>8K</option><option value="16384">16K</option><option value="32768">32K</option><option value="65536">64K</option></select></label>
+<label>KV 缓存<select id="cache"><option value="f16">F16</option><option value="q8_0">Q8_0</option><option value="q4_0">Q4_0</option></select></label>
+</div>
+<details><summary>高级选项 · 线程与专家层</summary><div class="fields">
+<label>CPU 线程（0 自动）<input id="threads" type="number" min="0" max="512" value="0"></label>
+<label>CPU 专家层（0 自动）<input id="experts" type="number" min="0" max="256" value="0"></label>
+<button class="plain" id="profile">35B 混合推理预设</button></div><p>仅对 MoE 模型设置专家层。预设使用 8K、16 线程、26 层 CPU 专家和 Q8 缓存。</p></details>
+</div>
+<div id="external" hidden>
+<div class="group"><span class="no">02</span><h2>本机接口</h2><span class="line"></span></div>
+<label id="other">服务类型<select id="provider"><option value="vllm">vLLM</option><option value="sglang">SGLang</option><option value="mlx">MLX LM</option><option value="compatible">其他兼容服务</option></select></label>
+<label>接口地址<input id="url" spellcheck="false"></label>
+<div class="bar"><label class="flex">服务端模型<select id="ids"></select></label><button id="discover" class="plain">读取模型</button></div>
+<p id="help"></p>
+</div>
+</div>
+<div id="foot"><span id="hint">首次使用可安装引擎和小型测试模型。</span><button class="primary" id="start">连接模型 <i data-icon="right"></i></button></div>
+</section>
+<section id="chat" class="page" hidden>
+<div id="stream"></div>
+<form id="composer">
+<textarea id="prompt" rows="3" maxlength="30000" placeholder="输入问题，Shift + Enter 换行"></textarea>
+<div class="bar"><label>输出上限<select id="limit"><option>256</option><option selected>1024</option><option>2048</option><option>4096</option></select></label><label>温度<select id="temp"><option>0</option><option>0.3</option><option selected>0.7</option><option>1</option></select></label>
+<span class="flex"></span><button class="primary" id="send">发送 <i data-icon="up"></i></button></div></form>
+</section>
+<section id="speed" class="page" hidden>
+<div class="lead"><div><h1>性能测试</h1><p>预热一次，重复生成三次，保留每次的实际输出长度。</p></div></div>
+<div class="panel">
+<div class="group"><i data-icon="pulse"></i><h2 id="run-name">请先连接模型</h2></div>
+<div id="hardware" class="callout"></div>
+<p>测试提示词</p><p class="example" id="testPrompt">请给一位第一次使用本地模型的用户介绍如何整理笔记。用中文，列出五条具体做法，每条附一个例子。</p>
+<p>每轮最多 64 个 token，温度为 0。吞吐量包含输入处理和本机接口开销，可能受前缀缓存影响。</p>
+<div class="bar"><button id="run" class="primary">开始测试</button><button id="copy" class="plain">复制结果</button><span id="phase"></span></div>
+<div id="results"></div>
+</div>
+</section>
+</main>
+<dialog id="confirm"><h2></h2><p></p><div class="bar"><button id="dismiss" class="plain">取消</button><button class="primary" id="agree">下载并校验</button></div></dialog>
+<div role="alert" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
