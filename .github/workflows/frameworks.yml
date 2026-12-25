@@ -1,0 +1,40 @@
+name: Local frameworks
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {runner: macos-15, backend: mlx}
+          - {runner: ubuntu-24.04, backend: vllm}
+    name: ${{ matrix.backend }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 16
+    env:
+      VLLM_NO_USAGE_STATS: "1"
+      VLLM_CPU_KVCACHE_SPACE: "1"
+      VLLM_CPU_OMP_THREADS_BIND: "auto"
+      VLLM_WORKER_MULTIPROC_METHOD: spawn
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      HF_HUB_DISABLE_XET: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - if: matrix.backend == 'mlx'
+        run: python -m pip install mlx-lm
+      - if: matrix.backend == 'vllm'
+        run: |
+          python -m pip install uv
+          uv pip install --system --torch-backend=cpu "https://github.com/vllm-project/vllm/releases/download/v0.35.0/vllm-0.35.0%2Bcpu-cp38-abi3-manylinux_2_39_x86_64.whl#sha256=e4f71bdf01b433772c7b10f7bc4134e47ffba5f0ebe6a5eb6e9b39a3f5e0cc56"
+      - run: python tools/framework_test.py ${{ matrix.backend }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.backend }}-result
+          path: ${{ matrix.backend }}.json
