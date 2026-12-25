@@ -1,0 +1,12 @@
+{
+  "OS": "windows",
+  "Arch": "amd64",
+  "Provider": "native",
+  "Backend": "CUDA0",
+  "Device": "CUDA0 (NVIDIA GeForce RTX 5070 Ti)",
+  "Offloaded": 41,
+  "Layers": 41,
+  "Tokens": 27,
+  "FirstMS": 5670,
+  "DurationMS": 10170
+}

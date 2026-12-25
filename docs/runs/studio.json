@@ -1,0 +1,39 @@
+{
+  "tag": "studio",
+  "model": "Qwen3.5-2B-Q4_K_M",
+  "prompt": "请给一位第一次使用本地模型的用户介绍如何整理笔记。用中文，列出五条具体做法，每条附一个例子。",
+  "warmup": {
+    "seconds": 0.5426,
+    "first_ms": 69.2,
+    "tokens": 64,
+    "reasoning_chunks": 0,
+    "visible_chars": 120,
+    "tok_s": 117.95
+  },
+  "results": [
+    {
+      "seconds": 0.4236,
+      "first_ms": 95.0,
+      "tokens": 64,
+      "reasoning_chunks": 0,
+      "visible_chars": 120,
+      "tok_s": 151.09
+    },
+    {
+      "seconds": 0.4087,
+      "first_ms": 81.9,
+      "tokens": 64,
+      "reasoning_chunks": 0,
+      "visible_chars": 120,
+      "tok_s": 156.58
+    },
+    {
+      "seconds": 0.3618,
+      "first_ms": 51.6,
+      "tokens": 64,
+      "reasoning_chunks": 0,
+      "visible_chars": 120,
+      "tok_s": 176.89
+    }
+  ]
+}

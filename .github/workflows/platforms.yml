@@ -15,7 +15,7 @@ jobs:
           - {os: windows-latest, label: windows-x64, bin: PunpunAI.exe}
           - {os: ubuntu-24.04, label: linux-x64, bin: PunpunAI}
           - {os: macos-15-intel, label: mac-intel, bin: PunpunAI}
-          - {os: macos-15, label: mac-arm64, bin: PunpunAI}
+          - {os: macos-26, label: mac-arm64, bin: PunpunAI}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 18
     steps:

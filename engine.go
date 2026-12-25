@@ -200,7 +200,7 @@ func (d *diagnostic) read() string {
 
 var layers = regexp.MustCompile(`offloaded (\d+)/(\d+) layers`)
 var dev = regexp.MustCompile(`using device ([^\r\n]+)`)
-var allowedBackend = regexp.MustCompile(`^(CUDA|Vulkan|Metal|ROCm|SYCL|HIP|MUSA)[0-9]+$`)
+var allowedBackend = regexp.MustCompile(`^(CUDA|Vulkan|Metal|MTL|ROCm|SYCL|HIP|MUSA)[0-9]+$`)
 
 func (s *Service) metrics() Metrics {
 	m := Metrics{Provider: s.config.Provider, OS: runtime.GOOS, Arch: runtime.GOARCH, Backend: s.config.Backend, Offloaded: -1}

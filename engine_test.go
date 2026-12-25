@@ -88,3 +88,11 @@ func TestOffloadEvidence(t *testing.T) {
 		t.Fatal(m)
 	}
 }
+
+func TestDeviceNames(t *testing.T) {
+	for _, id := range []string{"MTL0", "Metal0", "Vulkan0", "Vulkan1", "SYCL0", "ROCm0", "CUDA0"} {
+		if !allowedBackend.MatchString(id) {
+			t.Fatalf("missing device alias: %s", id)
+		}
+	}
+}

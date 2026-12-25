@@ -1,0 +1,13 @@
+{
+  "backend": "transformers-cuda",
+  "version": "5.27.1",
+  "model": "SmolLM2-135M-Instruct",
+  "prompt": "A small robot in a library",
+  "generated_tokens": 32,
+  "seconds": [
+    1.1902,
+    1.0855,
+    1.3854
+  ],
+  "median_tok_s": 26.89
+}

@@ -2,6 +2,10 @@
 
 一个本地推理桌面客户端。用一个窗口加载 GGUF 模型、连接本机模型服务、流式对话，并比较同一任务的首字时间和端到端速度。
 
+**[下载桌面版](https://github.com/hicojuxy/punpun-ai/releases/latest)** · [部署实测与原始数据](docs/measurements.md) · [四平台构建记录](https://github.com/hicojuxy/punpun-ai/actions/workflows/platforms.yml)
+
+![Punpun AI 的模型连接与运行参数界面](docs/preview.png)
+
 ## 使用
 
 1. 从 Releases 选择对应系统与架构的压缩包。Windows 需要 WebView2，Linux 构建使用 Ubuntu 24.04、GTK 3 和 WebKitGTK 4.1，Mac 提供 Intel 与 Apple Silicon 两个原生版本。测试版没有商业代码签名或 Apple 公证。
@@ -29,4 +33,6 @@ go build -trimpath -tags desktop,production,webkit2_41 -o PunpunAI .
 
 把 cpu 替换为设备列表中的实际名称，例如 Vulkan0、CUDA0。显式指定 GPU 时，只有引擎日志确认对应设备加载了模型层且生成了可见回复才视为成功。报告仅保留平台、设备及计时信息，分享前仍请自行查看。
 
-原生窗口与 CPU 推理、具体显卡加速是独立的测试项目。版本状态以实测记录为准。
+原生窗口、CPU 推理和具体显卡加速分别验证。请根据实际设备选择引擎。若需要 NVIDIA CUDA 加速，手动选择已安装且驱动匹配的 CUDA 版 llama-server。AMD 或 Intel 可先试 Vulkan，是否能加速必须看实际识别与卸载结果。小模型探测成功不保证大模型能装进内存。
+
+当前为文字对话预览版。暂不提供手机端、图像生成、语音、云端账户或完整模型商店。扩展服务入口依赖服务端的模型列表和流式聊天接口。

@@ -1,0 +1,39 @@
+{
+  "tag": "cuda",
+  "model": "Qwen3.5-2B-Q4_K_M",
+  "prompt": "请给一位第一次使用本地模型的用户介绍如何整理笔记。用中文，列出五条具体做法，每条附一个例子。",
+  "warmup": {
+    "seconds": 0.3433,
+    "first_ms": 137.3,
+    "tokens": 64,
+    "reasoning_chunks": 0,
+    "visible_chars": 119,
+    "tok_s": 186.44
+  },
+  "results": [
+    {
+      "seconds": 0.232,
+      "first_ms": 36.1,
+      "tokens": 64,
+      "reasoning_chunks": 0,
+      "visible_chars": 119,
+      "tok_s": 275.84
+    },
+    {
+      "seconds": 0.2096,
+      "first_ms": 17.1,
+      "tokens": 64,
+      "reasoning_chunks": 0,
+      "visible_chars": 119,
+      "tok_s": 305.39
+    },
+    {
+      "seconds": 0.2162,
+      "first_ms": 16.6,
+      "tokens": 64,
+      "reasoning_chunks": 0,
+      "visible_chars": 119,
+      "tok_s": 295.96
+    }
+  ]
+}

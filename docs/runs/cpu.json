@@ -1,0 +1,39 @@
+{
+  "tag": "cpu",
+  "model": "Qwen3.5-2B-Q4_K_M",
+  "prompt": "请给一位第一次使用本地模型的用户介绍如何整理笔记。用中文，列出五条具体做法，每条附一个例子。",
+  "warmup": {
+    "seconds": 1.4464,
+    "first_ms": 180.8,
+    "tokens": 64,
+    "reasoning_chunks": 0,
+    "visible_chars": 119,
+    "tok_s": 44.25
+  },
+  "results": [
+    {
+      "seconds": 1.2478,
+      "first_ms": 36.4,
+      "tokens": 64,
+      "reasoning_chunks": 0,
+      "visible_chars": 119,
+      "tok_s": 51.29
+    },
+    {
+      "seconds": 1.2778,
+      "first_ms": 51.0,
+      "tokens": 64,
+      "reasoning_chunks": 0,
+      "visible_chars": 119,
+      "tok_s": 50.09
+    },
+    {
+      "seconds": 1.3069,
+      "first_ms": 34.4,
+      "tokens": 64,
+      "reasoning_chunks": 0,
+      "visible_chars": 119,
+      "tok_s": 48.97
+    }
+  ]
+}

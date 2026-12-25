@@ -1,0 +1,13 @@
+{
+  "backend": "onnx-int8-cpu",
+  "version": "1.32.0",
+  "model": "SmolLM2-135M-Instruct",
+  "prompt": "A small robot in a library",
+  "generated_tokens": 32,
+  "seconds": [
+    0.3092,
+    0.304,
+    0.3067
+  ],
+  "median_tok_s": 104.34
+}

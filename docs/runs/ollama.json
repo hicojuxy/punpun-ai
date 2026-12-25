@@ -1,0 +1,39 @@
+{
+  "tag": "ollama",
+  "model": "Qwen3.5-2B-Q4_K_M",
+  "prompt": "请给一位第一次使用本地模型的用户介绍如何整理笔记。用中文，列出五条具体做法，每条附一个例子。",
+  "warmup": {
+    "seconds": 0.336,
+    "tokens": 64,
+    "tok_s": 190.5,
+    "first_ms": 142.5,
+    "visible_chars": 119,
+    "reasoning_chunks": 0
+  },
+  "results": [
+    {
+      "seconds": 0.2343,
+      "tokens": 64,
+      "tok_s": 273.17,
+      "first_ms": 31.4,
+      "visible_chars": 119,
+      "reasoning_chunks": 0
+    },
+    {
+      "seconds": 0.2247,
+      "tokens": 64,
+      "tok_s": 284.87,
+      "first_ms": 22.5,
+      "visible_chars": 119,
+      "reasoning_chunks": 0
+    },
+    {
+      "seconds": 0.2171,
+      "tokens": 64,
+      "tok_s": 294.81,
+      "first_ms": 24.2,
+      "visible_chars": 119,
+      "reasoning_chunks": 0
+    }
+  ]
+}

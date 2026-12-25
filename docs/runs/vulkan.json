@@ -1,0 +1,39 @@
+{
+  "tag": "vulkan",
+  "model": "Qwen3.5-2B-Q4_K_M",
+  "prompt": "请给一位第一次使用本地模型的用户介绍如何整理笔记。用中文，列出五条具体做法，每条附一个例子。",
+  "warmup": {
+    "seconds": 5.7924,
+    "first_ms": 4627.9,
+    "tokens": 64,
+    "reasoning_chunks": 0,
+    "visible_chars": 119,
+    "tok_s": 11.05
+  },
+  "results": [
+    {
+      "seconds": 0.25,
+      "first_ms": 19.8,
+      "tokens": 64,
+      "reasoning_chunks": 0,
+      "visible_chars": 119,
+      "tok_s": 255.96
+    },
+    {
+      "seconds": 0.2521,
+      "first_ms": 31.0,
+      "tokens": 64,
+      "reasoning_chunks": 0,
+      "visible_chars": 119,
+      "tok_s": 253.85
+    },
+    {
+      "seconds": 0.2397,
+      "first_ms": 14.1,
+      "tokens": 64,
+      "reasoning_chunks": 0,
+      "visible_chars": 119,
+      "tok_s": 267.02
+    }
+  ]
+}
